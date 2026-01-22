@@ -10,11 +10,13 @@ import {
 import { authorizePostAccess, protect } from "../middleware/authMiddleware.js";  
 import { paginate } from "../middleware/paginate.js";
 import Post from "../models/postModel.js";
+import { createPostSchema } from "../validations/postSchema.js";
+import { validateBody } from "../middleware/schemaValidation.js";
 
 const router = Router();
 
+router.post("/", validateBody(createPostSchema), createPost);
 router.get("/", paginate(Post), getPosts);
-router.post("/", createPost);
 router.get("/:id", getPostById);
 
 router.get("/",

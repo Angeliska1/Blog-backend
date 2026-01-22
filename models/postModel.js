@@ -19,7 +19,7 @@ const postSchema = new Schema({
     type: SchemaTypes.ObjectId,
     ref: 'User',
     required: true,
-  }, 
+  },  
 });
 
 const Post = model('Post', postSchema);

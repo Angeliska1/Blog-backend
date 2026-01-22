@@ -9,3 +9,4 @@ export const connectDatabase = async () => {
     throw err;
   }
 };
+

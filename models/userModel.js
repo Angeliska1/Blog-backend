@@ -15,8 +15,20 @@ const userSchema = new mongoose.Schema({
   password:  { type: String, required: [true, "Password is required"] },
   role:      { type: String,
      enum: ["reader", "author", "admin"], 
-     default: "reader" }
-}, { timestamps: true });
+     default: "reader",
+},
+  profilePicture: {
+    public_id: {
+      type: String,
+      default: null,
+    },
+    secure_url: {
+      type: String,
+      default: null,
+    },
+  },
+},
+{ timestamps: true });
 
 //Match user entered password to hashed password in database
 userSchema.methods.matchPassword = async function(enteredPassword) {
